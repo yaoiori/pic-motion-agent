@@ -48,12 +48,20 @@
 
 ---
 
-## 技术原理与环境
+## 技术原理
 
-- **技术原理**：本地程序化帧动画、图片处理与 FFmpeg 编码流程。
-- **桌面版 / 便携版**：通常自带运行时和 FFmpeg，普通用户无需单独配置 Python。
-- **源码 / CLI 模式**：建议使用 Python 3.12–3.13，并准备可用的 FFmpeg / FFprobe。
+- **技术关键词**：Python、NumPy、Pillow、OpenCV、FFmpeg / FFprobe、HEVC / NVENC。
 - **输出规格**：正式制作默认 1080p、HEVC 编码。
+
+---
+
+## 💬 常见问题 · FAQ
+
+更多 FAQ：[agent-preflight-rules · 常见问题](https://github.com/yaoiori/agent-preflight-rules#-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98--faq)
+
+### 💡 想自己尝试制作更多视频动画效果，怎么操作？
+
+👤 告知 AI Agent：“我想要更酷炫/更华丽/更动感/流畅丝滑的 XXX 效果，给我设计下方案，并且制作一批。”
 
 ---
 
