@@ -48,9 +48,10 @@
 
 ---
 
-## 技术原理
+## 技术原理与环境
 
 - **技术关键词**：Python、NumPy、Pillow、OpenCV、FFmpeg / FFprobe、HEVC / NVENC。
+- **源码 / CLI 模式**：建议使用 Python 3.12–3.13，并准备可用的 FFmpeg / FFprobe。
 - **输出规格**：正式制作默认 1080p、HEVC 编码。
 
 ---
