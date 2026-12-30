@@ -117,15 +117,20 @@ The design document guides effect selection, visual replication, and parameter a
 
 ## Optional background music / 可选背景音乐
 
-Do not add audio by default. If the user explicitly requests BGM, prefer music they provide or an authorized local music library.
+Do not add audio by default. If the user explicitly requests BGM, use the bundled CC0 companion pack when available, or music the user provides / an authorized library.
 
-默认不添加音轨；用户明确要求背景音乐时，优先使用用户提供的音乐或已授权的本地配乐库。
+默认不添加音轨；用户明确要求背景音乐时，优先使用内置 CC0 配套素材包，其次使用用户提供或已授权的配乐。
 
-1. Probe the video duration and choose a track that is at least as long, or loop/trim carefully with a short fade-out.
-2. Keep the video stream unchanged when possible and encode AAC audio with FFmpeg.
-3. Write a new output file; never overwrite the source video.
-4. Verify one video stream, one audio stream, matching duration, successful decode, and non-silent audio.
-5. Do not bundle or redistribute third-party music in the public Skill unless redistribution rights are confirmed.
+The source repository stores the pack at `companion-packs/bgm-pack/`; the installable Skill package copies it to `assets/bgm/`. Read `bgm-manifest.json` for 26 original CC0 tracks across calm piano, playful game, sad emotional, and ambient instrumental moods.
+
+源码仓库中的素材包位于 `companion-packs/bgm-pack/`；可安装 Skill 包会复制到 `assets/bgm/`。清单 `bgm-manifest.json` 包含 26 条原创 CC0 配乐，覆盖安静钢琴、轻快游戏、伤感抒情和氛围器乐。
+
+1. Probe the video duration and choose the shortest track that is at least as long, or loop the longest candidate for overlong videos.
+2. Filter by requested mood; if no mood is given, choose from the effect atmosphere.
+3. Keep the video stream unchanged when possible and encode AAC 192 kbps, 48 kHz stereo with FFmpeg.
+4. Apply a short fade-in and a 0.5s fade-out aligned to the video duration; write a new output file and never overwrite the source video.
+5. Verify one video stream, one audio stream, matching duration, successful decode, and non-silent audio.
+6. Do not bundle or redistribute third-party music in the public Skill unless redistribution rights are confirmed. The CC0 pack contains original procedural audio only.
 
 ## License / 许可证
 

@@ -27,10 +27,19 @@ installer-output/
 *.wav
 *.mp3
 
-# Ship compressed effect previews inside the Agent Skill
+# Ship compressed effect previews and CC0 companion packs inside the repository
 !pic-motion/previews/
 !pic-motion/previews/*.mp4
 !pic-motion/previews/**/*.mp4
+!companion-packs/
+!companion-packs/**/
+!companion-packs/**/*.mp3
+!companion-packs/**/*.wav
+!companion-packs/**/*.m4a
+!companion-packs/**/*.jpg
+!companion-packs/**/*.jpeg
+!companion-packs/**/*.png
+!companion-packs/**/*.webp
 
 # Secrets and local configuration
 *.pem

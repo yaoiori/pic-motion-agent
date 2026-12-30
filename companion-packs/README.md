@@ -8,7 +8,7 @@ This directory reserves optional asset-pack locations for pic-motion.
 
 | Pack / 素材包 | Path / 路径 | Status / 状态 |
 |---|---|---|
-| BGM Pack / 背景音乐素材包 | [`bgm-pack/`](bgm-pack/) | Planned / 规划中 |
+| BGM Pack / 背景音乐素材包 | [`bgm-pack/`](bgm-pack/) | Available · 26 original CC0 tracks / 已提供 26 条原创 CC0 配乐 |
 | Wallpaper Pack / 壁纸素材包 | [`wallpaper-pack/`](wallpaper-pack/) | Planned / 规划中 |
 
 ## Licensing / 素材授权
