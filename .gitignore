@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Build and package outputs
+build/
+dist/
+installer-output/
+*.exe
+*.msi
+*.zip
+*.7z
+*.log
+
+# Local media and user data
+*.mp4
+*.mov
+*.mkv
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.bmp
+*.wav
+*.mp3
+
+# Secrets and local configuration
+*.pem
+*.pfx
+*.key
+*.p12
+.env
+.env.*
+settings.json
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
