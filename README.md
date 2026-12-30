@@ -39,15 +39,15 @@
 
 推荐先看 3 款：
 
-**人物微动加强三版**
+**人物微动加强**
 
 https://github.com/user-attachments/assets/0210ec4d-39df-4ba1-a4d6-91c252dfd64d
 
-**晨光金瓣花瓣-八秒版**
+**晨光金瓣花瓣**
 
 https://github.com/user-attachments/assets/64aa923a-089b-499f-9c17-9fc554137530
 
-**游丝弧带层次扫光-八秒版**
+**游丝弧带层次扫光**
 
 https://github.com/user-attachments/assets/424c9d62-d783-4057-9556-960c5f6801d3
 
@@ -64,7 +64,7 @@ https://github.com/user-attachments/assets/424c9d62-d783-4057-9556-960c5f6801d3
 ## 技术原理与环境
 
 - **技术关键词**：Python、NumPy、Pillow、OpenCV、FFmpeg / FFprobe、HEVC / NVENC。
-- **源码 / CLI 模式**：建议使用 Python 3.12–3.13，并准备可用的 FFmpeg / FFprobe。
+- **兼容性**：Skill 与预览可跨平台加载；当前桌面版面向 Windows。macOS / Linux 走源码 / CLI 时需 Python 3.12–3.13 与 FFmpeg / FFprobe；iOS / iPadOS 可预览选择，本机渲染需电脑或远端环境。
 - **输出规格**：正式制作默认 1080p、HEVC 编码。
 
 ---

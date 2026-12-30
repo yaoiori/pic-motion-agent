@@ -2,10 +2,10 @@
 name: pic-motion
 description: pic-motion 图片/壁纸动效 Agent Skill。帮助 Agent 选择效果、查看内置预览、检查环境、确认制作范围与预计耗时、调用桌面版或 CLI 制作视频，并核对成片。当用户要求用 pic-motion 把图片或壁纸做成动画、预览效果、估算耗时、批量制作或验收成片时使用。
 license: CC-BY-4.0
+compatibility: "Skill 文件与内置预览跨平台，可在 Windows/macOS/Linux 及支持 Agent Skills 的 iOS/iPadOS Agent 中加载；实际渲染依赖 pic-motion 运行时、Python 3.12–3.13（源码/CLI）、FFmpeg/FFprobe 和可用 HEVC 编码器。当前桌面版仅验证 Windows 10/11 x64；macOS/Linux 走源码/CLI 需自行适配与测试，iOS/iPadOS 通常只能预览和选择效果，本地渲染需电脑或远端环境。"
 metadata:
   skill_version: "0.5.0"
   software_version: "0.5.0"
-  compatibility: "Windows 10/11 x64；桌面版/便携版无需 Python；源码或 CLI 模式建议 Python 3.12–3.13，并准备可用 FFmpeg/FFprobe；NVENC 可选，不可用时使用 CPU 编码。"
 ---
 
 # pic-motion Agent Skill
@@ -29,9 +29,9 @@ metadata:
 用户提出制作请求后，不要立即开始渲染。先询问是否查看效果预览：
 
 1. 用户想快速了解时，先提供 **3 款推荐效果**：
-   - 人物微动加强三版：`head-wave-motion`
-   - 晨光金瓣花瓣-八秒版：`mist-dawn-03`
-   - 游丝弧带层次扫光-八秒版：`wisp-arc-ribbon-60`
+   - 人物微动加强：`head-wave-motion`
+   - 晨光金瓣花瓣：`mist-dawn-03`
+   - 游丝弧带层次扫光：`wisp-arc-ribbon-60`
 2. 用户想全面挑选时，读取并打开 `previews/previews-index.md`，再提供全部 **25 款效果**。
 3. 用户已指定某一款效果时，可直接打开该效果的预览，不必强制浏览全部。
 4. 用户明确不看预览时，再进入制作参数和耗时确认。
@@ -40,14 +40,14 @@ metadata:
 
 ### 2. 制作前检查环境
 
-正式渲染前确认运行环境已就绪；缺少依赖时先安装或修复，再复检：
+正式渲染前先识别当前系统和执行环境；缺少依赖时先说明并安装或修复，复检通过后再渲染。
 
-1. 普通用户优先使用已安装的 pic-motion 桌面版或便携版；桌面版通常已包含运行时和 FFmpeg/FFprobe。
-2. 源码或 CLI 模式需确认兼容的 Python 环境、项目依赖、FFmpeg/FFprobe 可用；具体安装命令和版本以软件仓库当前文档为准。
-3. 缺少桌面版时，引导用户从独立软件仓库获取；缺少源码依赖时，按软件仓库文档安装；缺少 FFmpeg/FFprobe 时，优先使用软件内置版本，或使用包含所需编码器的官方版本并加入 PATH。
-4. NVIDIA GPU/NVENC 仅为可选加速；硬件编码不可用时使用 CPU 编码，不应阻止制作。
-5. 同时确认源图片可读、输出目录可写且磁盘空间充足；不得覆盖源图片。
-6. 需要管理员权限、系统级安装、外部下载或来源不明的安装包时，先说明安装内容、用途和影响，再继续操作。
+1. **Windows**：优先使用已安装的 pic-motion 桌面版或便携版；桌面版通常已包含运行时和 FFmpeg/FFprobe。源码/CLI 使用项目 `.venv\Scripts\python.exe -m wallpaper_studio.cli`。
+2. **macOS / Linux**：Skill 文档和预览可正常加载；只有在 pic-motion 源码/CLI、Python 3.12–3.13、FFmpeg/FFprobe 和可用 HEVC 编码器均就绪时才能制作。使用 `.venv/bin/python -m wallpaper_studio.cli` 或已安装的 `pic-motion` 命令；不要假定存在 `.exe`、PowerShell、`C:\`、`D:\` 或 Windows 专用路径。
+3. **iOS / iPadOS / 移动系统**：可加载 Skill、选择效果并播放内置预览；若宿主 Agent 不提供终端、本地文件执行或远端/桌面执行环境，不能在设备本机渲染。此时明确告知限制，并引导用户在 Windows/macOS/Linux 电脑或远端渲染环境完成制作。Android 若使用 Termux 等完整终端环境，可按 Linux 源码/CLI 路径自行验证。
+4. **通用检查**：按当前 shell 检查 `python --version`（Windows 也可尝试 `py -3`）或 `python3 --version`、`ffmpeg -version`、`ffprobe -version`；同时确认源图可读、输出目录可写、磁盘空间充足，不得覆盖源图。
+5. **编码器选择**：优先使用软件已验证的编码链路。Windows/Linux 的 NVIDIA 环境可探测 `hevc_nvenc`；macOS 可探测 `hevc_videotoolbox`；Linux 可探测 `hevc_vaapi`；无硬件编码时使用软件支持的 CPU `libx265`。若当前软件版本只支持 NVENC/x265，不要在 Skill 层伪造其他编码器参数；编码器不可用或软件未适配时，先报告并按软件仓库文档处理。
+6. **缺失依赖**：缺少桌面版/CLI、Python 依赖、FFmpeg/FFprobe 或编码器时，先说明安装内容、用途和影响，再按软件仓库当前文档安装；安装后重新检查命令、依赖导入、编码器和版本。需要管理员权限、系统级安装、外部下载或来源不明安装包时，先获得用户确认。
 
 ### 3. 确认范围、参数和耗时
 
@@ -63,7 +63,7 @@ metadata:
 
 ### 4. 执行制作
 
-- 普通用户优先使用桌面版；源码或命令行环境使用软件仓库当前提供的 CLI。
+- Windows 普通用户优先使用桌面版；其他系统或源码环境使用软件仓库当前提供且已验证的 CLI，命令和路径按当前系统适配。
 - 正式渲染通过桌面版或 CLI 完成，不使用界面自动化代替渲染。
 - CLI 一次处理一个效果；分类或全部效果由 Agent 按效果 ID 顺序逐个调用，不要伪造批量参数。
 - 多个效果默认顺序执行，便于失败隔离和进度核对；除非用户明确要求并发，否则不要同时启动多个重渲染任务。
@@ -86,6 +86,8 @@ metadata:
 
 - 预览文件统一命名为 `<effect-id>.mp4`，可直接随 Agent Skill 分发包使用。
 - 预览视频为 HEVC/hvc1，保留 1080p / 720p 档位；1080p 视频码率不低于 1900 kbps，720p 不低于 1000 kbps，只用于选择效果。
+- 若当前系统、浏览器或播放器无法播放 HEVC/hvc1 预览，不要删除或改写内置原片；可复制到临时目录后用本机 FFmpeg 转一份 H.264 临时预览，或改用支持 HEVC 的播放器。临时转码只用于查看效果，不改变正式制作规格。
+- 若宿主因包大小限制未携带 `previews/`，不要谎称内置；可从 GitHub 仓库 `pic-motion/previews/` 按需获取，或先展示 README 中的 3 个推荐视频。
 - 正式制作使用当前软件版本的推荐输出规格；若用户安装的软件版本与本 Skill 不同，以软件版本、正式任务报告和 ffprobe 实测为准。
 
 ## 许可证
