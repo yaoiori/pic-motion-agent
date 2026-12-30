@@ -78,7 +78,7 @@ https://github.com/user-attachments/assets/424c9d62-d783-4057-9556-960c5f6801d3
 
 | 素材包 | 状态 | 位置 |
 |---|---|---|
-| 🎵 背景音乐素材包 | 已提供 26 条原创 CC0 配乐 | [`companion-packs/bgm-pack`](companion-packs/bgm-pack/) |
+| 🎵 背景音乐素材包 | 已提供 26 条 配乐 背景音乐 | [`companion-packs/bgm-pack`](companion-packs/bgm-pack/) |
 | 🌄 壁纸素材包 | 规划中 / Planned | [`companion-packs/wallpaper-pack`](companion-packs/wallpaper-pack/) |
 
 素材包后续可迁移到独立仓库。公开发布的素材仅使用自有、CC0、CC BY 或已明确授权的内容；背景音乐默认不添加，用户明确要求后再匹配合成。
