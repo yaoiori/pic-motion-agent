@@ -27,6 +27,11 @@ installer-output/
 *.wav
 *.mp3
 
+# Ship compressed effect previews inside the Agent Skill
+!pic-motion/previews/
+!pic-motion/previews/*.mp4
+!pic-motion/previews/**/*.mp4
+
 # Secrets and local configuration
 *.pem
 *.pfx
