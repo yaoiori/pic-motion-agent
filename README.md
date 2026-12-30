@@ -33,10 +33,23 @@
 
 ### 效果预览
 
-仓库已内置 25 款正式效果预览视频：
+文件包内置 25 款正式效果预览视频：
 
-- 打开[效果预览目录](pic-motion/previews/previews-index.md)查看全部效果；
-- 推荐先看：人物微动加强三版、晨光金瓣花瓣、游丝弧带层次扫光。
+- 打开[效果预览目录](pic-motion/previews/previews-index.md)查看全部效果。
+
+推荐先看 3 款：
+
+**人物微动加强三版**
+
+https://github.com/user-attachments/assets/0210ec4d-39df-4ba1-a4d6-91c252dfd64d
+
+**晨光金瓣花瓣-八秒版**
+
+https://github.com/user-attachments/assets/64aa923a-089b-499f-9c17-9fc554137530
+
+**游丝弧带层次扫光-八秒版**
+
+https://github.com/user-attachments/assets/424c9d62-d783-4057-9556-960c5f6801d3
 
 ---
 
@@ -57,8 +70,6 @@
 ---
 
 ## 💬 常见问题 · FAQ
-
-更多 FAQ：[agent-preflight-rules · 常见问题](https://github.com/yaoiori/agent-preflight-rules#-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98--faq)
 
 ### 💡 想自己尝试制作更多视频动画效果，怎么操作？
 
