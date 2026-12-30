@@ -78,7 +78,7 @@ https://github.com/user-attachments/assets/424c9d62-d783-4057-9556-960c5f6801d3
 
 | 素材包 | 状态 | 位置 |
 |---|---|---|
-| 🎵 背景音乐素材包 | 已提供 26 条 配乐 背景音乐 | [`companion-packs/bgm-pack`](companion-packs/bgm-pack/) |
+| 🎵 背景音乐素材包 | 已提供 26 条原创 CC0 配乐 | [`companion-packs/bgm-pack`](companion-packs/bgm-pack/) |
 | 🌄 壁纸素材包 | 规划中 / Planned | [`companion-packs/wallpaper-pack`](companion-packs/wallpaper-pack/) |
 
 素材包后续可迁移到独立仓库。公开发布的素材仅使用自有、CC0、CC BY 或已明确授权的内容；背景音乐默认不添加，用户明确要求后再匹配合成。
@@ -90,6 +90,10 @@ https://github.com/user-attachments/assets/424c9d62-d783-4057-9556-960c5f6801d3
 ### 💡 想自己尝试制作更多视频动画效果，怎么操作？
 
 👤 告知 AI AGENT：“我想要更酷炫/更华丽/更动感/流畅丝滑的 XXX 效果，给我设计下方案，并且制作一批。”
+
+### ❓ 有必要结合 FFrames、Remotion、Hyperframes 来增加动画制作吗？
+
+**A：** 不是必需。它们更适合做代码驱动的文字、图形和转场动画；pic-motion 则以图片为主体，重点是让静态图片和壁纸自然动起来。后续可把这些框架作为可选扩展，用来补充字体排版、标题和额外特效，但不建议把核心流程改成代码动画视频。相比纯代码动画，本流程更适合承接 AI 绘图生成的图片素材。
 
 ---
 
