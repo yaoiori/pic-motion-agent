@@ -1,6 +1,12 @@
+<div align="center">
+
 # 图片动效 pic-motion · Agent Skills
 
-把图片或壁纸转换成效果视频，让精美图片和壁纸活动起来，栩栩如生。
+**把图片或壁纸转换成效果视频，让精美图片和壁纸活动起来，栩栩如生。**
+
+[安装方式](#-安装方式) · [怎么做](#-怎么做-how-to-use) · [效果预览](#-效果预览) · [配套素材包](#-配套素材包-companion-packs) · [FAQ](#-常见问题-faq)
+
+</div>
 
 本仓库是 **pic-motion 的 Agent Skill**，供支持 Agent Skills 的 AI 助手按需加载使用。
 
@@ -8,7 +14,7 @@
 
 ---
 
-## 安装方式
+## 🚀 安装方式
 
 把下面这句话直接发给 AI Agent，让它自行安装：
 
@@ -16,7 +22,7 @@
 
 ---
 
-## 怎么做 · How to use
+## 🎬 怎么做 · How to use
 
 **AI 一键制作 → 图片转精美动画**
 
@@ -27,7 +33,7 @@
 1. 使用哪张图片或壁纸；
 2. 选择哪款效果：可以先看 3 款推荐预览，也可以浏览全部 25 款；
 3. 制作范围、输出参数和预计耗时；
-4. 本机运行环境是否就绪。
+4. 运行环境与依赖是否就绪，缺少时先修复再制作。
 
 你确认后，Agent 再开始制作，不会直接盲目渲染。
 
@@ -53,19 +59,29 @@ https://github.com/user-attachments/assets/424c9d62-d783-4057-9556-960c5f6801d3
 
 ---
 
-## 有哪些优势
+## ✨ 有哪些优势
 
 - **差异化效果**：体积小、占用系统资源少；程序化动效与通用剪辑软件的转场、滤镜形成差异化。
-- **简单免费开源**：无广告、无繁琐流程，开箱即用。
+- **简单免费开源**：无广告、无繁琐流程，简单方便。
 - **无需大模型算力**：本地渲染，不依赖云端大模型。
 
 ---
 
-## 技术原理与环境
+## 🧩 技术原理与环境
 
 - **技术关键词**：Python、NumPy、Pillow、OpenCV、FFmpeg / FFprobe、HEVC / NVENC。
-- **兼容性**：Skill 与预览可跨平台加载；当前桌面版面向 Windows。macOS / Linux 走源码 / CLI 时需 Python 3.12–3.13 与 FFmpeg / FFprobe；iOS / iPadOS 可预览选择，本机渲染需电脑或远端环境。
-- **输出规格**：正式制作默认 1080p、HEVC 编码。
+- **兼容性**：Skill 与预览可跨平台加载；当前桌面版面向 Windows，macOS / Linux 走源码 / CLI 时需 Python 3.12–3.13 与 FFmpeg / FFprobe；iOS / iPadOS 可预览选择，本机渲染需电脑或远端环境。
+
+---
+
+## 📦 配套素材包 · Companion Packs
+
+| 素材包 | 状态 | 预留位置 |
+|---|---|---|
+| 🎵 背景音乐素材包 | 规划中 / Planned | [`companion-packs/bgm-pack`](companion-packs/bgm-pack/) |
+| 🌄 壁纸素材包 | 规划中 / Planned | [`companion-packs/wallpaper-pack`](companion-packs/wallpaper-pack/) |
+
+素材包后续可迁移到独立仓库。主 Skill 只保留素材包入口、目录规范和授权说明；公开发布的素材需为自有、CC0、CC BY 或已明确授权的内容。
 
 ---
 
@@ -73,10 +89,10 @@ https://github.com/user-attachments/assets/424c9d62-d783-4057-9556-960c5f6801d3
 
 ### 💡 想自己尝试制作更多视频动画效果，怎么操作？
 
-👤 告知 AI Agent：“我想要更酷炫/更华丽/更动感/流畅丝滑的 XXX 效果，给我设计下方案，并且制作一批。”
+👤 告知 AI AGENT：“我想要更酷炫/更华丽/更动感/流畅丝滑的 XXX 效果，给我设计下方案，并且制作一批。”
 
 ---
 
-## 许可证
+## 📄 许可证
 
 采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，详见 [LICENSE](LICENSE)。

@@ -1,8 +1,12 @@
-# pic-motion 效果预览目录
+# pic-motion Preview Index / 效果预览目录
 
-共 **25 款**正式效果。预览视频为 **HEVC/hvc1**，保留 **1080p / 720p** 清晰度档位；1080p 视频码率不低于 **1900 kbps**，720p 不低于 **1000 kbps**。预览只用于选择效果，正式成片以软件当前版本和实际任务检测为准。
+**English:** There are **25 official effects**. Preview videos use **HEVC/hvc1** and retain **1080p / 720p** tiers; 1080p bitrate is at least **1900 kbps** and 720p at least **1000 kbps**. Previews are for effect selection only; final output follows the current software version and actual task QA.
 
-| 分类 | 效果 | ID | 预览 | 分辨率 | 时长 | 大小 |
+**中文：** 共 **25 款**正式效果。预览视频为 **HEVC/hvc1**，保留 **1080p / 720p** 清晰度档位；1080p 视频码率不低于 **1900 kbps**，720p 不低于 **1000 kbps**。预览只用于选择效果，正式成片以软件当前版本和实际任务检测为准。
+
+**Category mapping / 分类对照：** Block assembly / 块状吸附；Particles & petals / 粒子与花瓣；Micro-motion & drift / 微动与漂移；Wave & fluid / 波浪流体；Mist & bokeh / 柔雾散景；Multi-effect fusion / 多效串联融合；Recommended / 推荐特效。 Stable IDs are authoritative / 稳定 ID 为准。
+
+| Category / 分类 | Effect / 效果 | ID | Preview / 预览 | Resolution / 分辨率 | Duration / 时长 | Size / 大小 |
 |---|---|---|---|---|---:|---:|
 | 块状吸附 | 逐级吸附还原 | `assemble-full-restore` | [▶ 播放](assemble-full-restore.mp4) | 1920×1080 | 10.0s | 2.41 MB |
 | 块状吸附 | 轨道光粒环绕汇聚 | `orbit-glow-assemble` | [▶ 播放](orbit-glow-assemble.mp4) | 1920×1080 | 10.0s | 2.43 MB |
@@ -26,9 +30,9 @@
 | 多效串联融合 | 拖尾游丝光尾 | `wisp-block-tail-60` | [▶ 播放](wisp-block-tail-60.mp4) | 1280×720 | 8.0s | 0.98 MB |
 | 多效串联融合 | 三效合并 | `combined-grand` | [▶ 播放](combined-grand.mp4) | 1920×1080 | 10.0s | 2.41 MB |
 | 多效串联融合 | AB块状光粒 | `ab-sequential-chain` | [▶ 播放](ab-sequential-chain.mp4) | 1920×1080 | 12.0s | 2.87 MB |
-| 推荐特效 | 人物微动加强 ⭐推荐 | `head-wave-motion` | [▶ 播放](head-wave-motion.mp4) | 1920×1080 | 10.0s | 2.36 MB |
-| 推荐特效 | 晨光金瓣花瓣 ⭐推荐 | `mist-dawn-03` | [▶ 播放](mist-dawn-03.mp4) | 1280×720 | 8.0s | 1.0 MB |
-| 推荐特效 | 游丝弧带层次扫光 ⭐推荐 | `wisp-arc-ribbon-60` | [▶ 播放](wisp-arc-ribbon-60.mp4) | 1280×720 | 8.0s | 1.05 MB |
+| 推荐特效 | 人物微动加强 | `head-wave-motion` | [▶ 播放](head-wave-motion.mp4) | 1920×1080 | 10.0s | 2.36 MB |
+| 推荐特效 | 晨光金瓣花瓣 | `mist-dawn-03` | [▶ 播放](mist-dawn-03.mp4) | 1280×720 | 8.0s | 1.0 MB |
+| 推荐特效 | 游丝弧带层次扫光 | `wisp-arc-ribbon-60` | [▶ 播放](wisp-arc-ribbon-60.mp4) | 1280×720 | 8.0s | 1.05 MB |
 
 ## 推荐先看
 
