@@ -2,7 +2,7 @@
 name: pic-motion
 description: "pic-motion is an Agent Skill for turning still images or wallpapers into animated effect videos. It helps agents choose from 25 effects in 7 categories, play built-in preview videos, check the runtime environment, confirm scope/parameters/ETA, run the desktop or CLI workflow, and verify final videos. Use for requests such as making an image animate, previewing effects, estimating render time, batch rendering, checking output quality, or adding user-provided/authorized background music. Chinese triggers include 用 pic-motion 做动画、把图片做成效果视频、有哪些效果、先看看效果、多久能做完、批量制作、加背景音乐."
 license: CC-BY-4.0
-compatibility: "The Skill files and built-in previews are cross-platform and can load on Windows, macOS, Linux, and Agent Skills-compatible iOS/iPadOS agents. Actual rendering requires the pic-motion runtime, Python 3.12-3.13 for source/CLI mode, FFmpeg/FFprobe, and an available HEVC encoder. The desktop build is currently verified on Windows 10/11 x64; macOS/Linux source/CLI use requires adaptation and testing. iOS/iPadOS can usually preview and select effects, while local rendering requires a computer or remote execution environment."
+compatibility: "Skill files and previews load on Windows, macOS, Linux, and compatible iOS/iPadOS agents. Rendering requires the pic-motion runtime, Python 3.12–3.13 for source/CLI mode, FFmpeg/FFprobe, and an HEVC encoder. The desktop build is verified on Windows 10/11 x64; macOS/Linux source/CLI needs adaptation and testing. iOS/iPadOS can preview and select effects; local rendering needs a computer or remote environment."
 metadata:
   skill_version: "0.51"
   software_version: "0.51"
@@ -94,6 +94,9 @@ After production, check at least:
 3. Run a full decode when necessary to confirm the video stream is readable.
 4. Batch output count matches the confirmed scope; list failed items separately.
 5. Do not report “completed” when there is no output, an empty file, decode failure, or mismatched duration/resolution.
+6. If local motion analysis is available, record low-resolution grayscale MAD, first/last-frame difference, and closure ratio as advisory metrics only. They do not replace ffprobe, full decode, contact-sheet review, or visual approval; closure ratios are unstable when motion is nearly zero.
+
+如启用本地运动分析，可记录低分辨率灰度 MAD、首末帧差和闭环比值作为参考指标；这些指标不能替代 ffprobe、全片解码、接触表和人工目检，运动极弱时闭环比值不宜单独解读。
 
 ## Preview library / 效果预览库
 
@@ -109,28 +112,28 @@ The Skill includes a compressed `previews/` library and `previews/previews-index
 
 ## Effect design and replication / 效果设计与复刻
 
-When the user asks how an effect is made, how to replicate it, or how to adjust rhythm, light, particles, or masks, read [`references/effect-design.md`](references/effect-design.md). It covers reusable layering, subject-protection masks, motion curves, timelines, reusable effect components, design cards for the 25 effects, replication workflow, and visual QA criteria.
+When the user asks how an effect is made, how to replicate it, or how to adjust rhythm, light, particles, or masks, read [`references/effect-design.md`](references/effect-design.md). For the v0.51 mechanism supplement, also read [`references/v051-motion-mechanisms.md`](references/v051-motion-mechanisms.md), which covers closed-loop phase, tone-before-particle compositing, soft-ROI exemption, particle wrap, two-stage mist, and advisory motion QC.
 
-当用户询问效果制作、复刻、节奏/光效/粒子/蒙版调整或新动效设计时，读取 [`references/effect-design.md`](references/effect-design.md)。
+当用户询问效果制作、复刻、节奏/光效/粒子/蒙版调整或新动效设计时，读取 [`references/effect-design.md`](references/effect-design.md)；v0.51 机制补充见 [`references/v051-motion-mechanisms.md`](references/v051-motion-mechanisms.md)，涵盖整数周期闭环、tone 先于 particle 合成、软 ROI 单效果豁免、粒子屏幕回绕、两段式雾效和参考性运动 QC。
 
 The design document guides effect selection, visual replication, and parameter adjustment. Formal rendering, environment checks, ETA confirmation, and technical output QA still follow this Skill’s production workflow. It is not a software installation or packaging guide.
 
 ## Optional background music / 可选背景音乐
 
-Do not add audio by default. If the user explicitly requests BGM, use the bundled CC0 companion pack when available, or music the user provides / an authorized library.
+Do not add audio by default. If the user explicitly requests BGM, use a verified bundled companion pack only when its manifest and license are available, or music the user provides / an authorized library.
 
-默认不添加音轨；用户明确要求背景音乐时，优先使用内置 CC0 配套素材包，其次使用用户提供或已授权的配乐。
+默认不添加音轨；用户明确要求背景音乐时，仅在清单和许可证齐全时使用已核实的内置配套素材包，其次使用用户提供或已授权的配乐。
 
-The source repository stores the pack at `companion-packs/bgm-pack/`; the installable Skill package copies it to `assets/bgm/`. Read `bgm-manifest.json` for 26 original CC0 tracks across calm piano, playful game, sad emotional, and ambient instrumental moods.
+The source repository may contain audio under `companion-packs/bgm-pack/`. Use those files only when a manifest, source attribution, license, and redistribution rights are present and verified; otherwise use music the user provides or an authorized library. A release ZIP copies a verified pack to `assets/bgm/` only when that pack is explicitly included in the package.
 
-源码仓库中的素材包位于 `companion-packs/bgm-pack/`；可安装 Skill 包会复制到 `assets/bgm/`。清单 `bgm-manifest.json` 包含 26 条原创 CC0 配乐，覆盖安静钢琴、轻快游戏、伤感抒情和氛围器乐。
+源码仓库可能在 `companion-packs/bgm-pack/` 存放音频；只有在清单、来源署名、许可证和再分发权利齐全并核实后才能使用。否则使用用户提供或已授权的配乐。只有发布 ZIP 明确包含已核实素材包时，才会将其复制到 `assets/bgm/`。
 
 1. Probe the video duration and choose the shortest track that is at least as long, or loop the longest candidate for overlong videos.
 2. Filter by requested mood; if no mood is given, choose from the effect atmosphere.
 3. Keep the video stream unchanged when possible and encode AAC 192 kbps, 48 kHz stereo with FFmpeg.
 4. Apply a short fade-in and a 0.5s fade-out aligned to the video duration; write a new output file and never overwrite the source video.
 5. Verify one video stream, one audio stream, matching duration, successful decode, and non-silent audio.
-6. Do not bundle or redistribute third-party music in the public Skill unless redistribution rights are confirmed. The CC0 pack contains original procedural audio only.
+6. Do not bundle or redistribute third-party music in the public Skill unless redistribution rights are confirmed. Do not assume files in the source tree are CC0 until the manifest and license are present.
 
 ## License / 许可证
 
