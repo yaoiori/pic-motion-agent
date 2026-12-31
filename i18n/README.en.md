@@ -97,13 +97,13 @@ Packs may move to separate repositories later. BGM is not added by default; the 
 <a id="faq"></a>
 ## 💬 FAQ
 
-### ❓ Want to create more animation effects yourself?
+### 🪄 Want to create more animation effects yourself?
 
 Tell your AI agent: “I want a cooler, more colorful, dynamic, and smooth XXX effect. Design a plan first, then make a batch.”
 
-### ❓ Do I need FFrames, Remotion, or Hyperframes?
+### 🪄 Do I need FFrames, Remotion, or Hyperframes?
 
-**A:** Not required. They fit code-driven text, graphics, and transitions. pic-motion is image-first and focuses on making still images move naturally. They can be optional extensions for typography, titles, and extra effects, but the core workflow does not need to become code animation. This approach also works well with AI-generated images.
+Not required. They fit code-driven text, graphics, and transitions. pic-motion is image-first and focuses on making still images move naturally. They can be optional extensions for typography, titles, and extra effects, but the core workflow does not need to become code animation. This approach also works well with AI-generated images.
 
 ---
 
