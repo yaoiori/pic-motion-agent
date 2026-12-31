@@ -67,10 +67,10 @@ https://github.com/user-attachments/assets/424c9d62-d783-4057-9556-960c5f6801d3
 
 ---
 
-## ✨ Why pic-motion
+## ✨ Advantages✨
 
-- **Different effects**: procedural motion, unlike ordinary filters; lightweight, low resource use, and no GPU requirement.
-- **Simple and open source**: ad-free and easy to use; no large model required, and rendering consumes no tokens.
+- **Different effects**: Procedural animations, different from common filters. Small file size, low resource usage, no special GPU requirements.
+- **Green, Convenient & Open Source**: No ads, lightweight. No model dependencies, no computing power needed, no token consumption during creation.
 
 ---
 
