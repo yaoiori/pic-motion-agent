@@ -4,8 +4,8 @@ description: "pic-motion is an Agent Skill for turning still images or wallpaper
 license: CC-BY-4.0
 compatibility: "The Skill files and built-in previews are cross-platform and can load on Windows, macOS, Linux, and Agent Skills-compatible iOS/iPadOS agents. Actual rendering requires the pic-motion runtime, Python 3.12-3.13 for source/CLI mode, FFmpeg/FFprobe, and an available HEVC encoder. The desktop build is currently verified on Windows 10/11 x64; macOS/Linux source/CLI use requires adaptation and testing. iOS/iPadOS can usually preview and select effects, while local rendering requires a computer or remote execution environment."
 metadata:
-  skill_version: "0.5.0"
-  software_version: "0.5.0"
+  skill_version: "0.51"
+  software_version: "0.51"
 ---
 
 # pic-motion Agent Skill / pic-motion 智能体技能
