@@ -7,6 +7,9 @@
 </p>
 
 <p align="center">
+  <a href="pic-motion/SKILL.md" title="当前 main 分支 Skill 版本：v0.51，以 SKILL.md 为准">
+    <img alt="Skill version v0.51" src="https://img.shields.io/badge/Skill-v0.51-1F6FEB?style=flat-square">
+  </a>
   <img alt="Agent Skill" src="https://img.shields.io/badge/Agent-Skill-7C3AED?style=flat-square">
   <img alt="License CC BY 4.0" src="https://img.shields.io/badge/License-CC%20BY%204.0-000000?style=flat-square">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white">
