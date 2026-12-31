@@ -69,9 +69,8 @@ https://github.com/user-attachments/assets/424c9d62-d783-4057-9556-960c5f6801d3
 
 ## ✨ Why pic-motion
 
-- **Different effects**: procedural motion, unlike common editing transitions and filters; light and efficient.
-- **Simple and open source**: no ads and a short workflow.
-- **Local rendering**: no cloud model required.
+- **Different effects**: procedural motion, unlike ordinary filters; lightweight, low resource use, and no GPU requirement.
+- **Simple and open source**: ad-free and easy to use; no large model required, with no extra video-generation tokens for rendering.
 
 ---
 
